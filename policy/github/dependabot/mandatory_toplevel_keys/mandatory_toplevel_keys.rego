@@ -1,11 +1,11 @@
 # METADATA
 # title: Check mandatory top-level keys
 # description: |
-#  All dependabot.yml files should have `version` and `updates` top-level
-#  keys.
+#   All dependabot.yml files should have `version` and `updates` top-level
+#   keys.
 # related_resources:
-# - ref: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-#   description: Configuration options for the dependabot.yml file
+#   - ref: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#     description: Configuration options for the dependabot.yml file
 # entrypoint: true
 package github.dependabot.mandatory_toplevel_keys
 
@@ -15,7 +15,7 @@ import data.github.dependabot.utils
 
 # METADATA
 # description: |
-#  Deny dependabot without updates.
+#   Deny dependabot without updates.
 # scope: rule
 deny_no_updates contains msg if {
 	f := concat("/", [data.conftest.file.dir, data.conftest.file.name])
@@ -27,7 +27,7 @@ deny_no_updates contains msg if {
 
 # METADATA
 # description: |
-#  Deny dependabot without version.
+#   Deny dependabot without version.
 # scope: rule
 deny_no_version contains msg if {
 	f := concat("/", [data.conftest.file.dir, data.conftest.file.name])
@@ -39,7 +39,7 @@ deny_no_version contains msg if {
 
 # METADATA
 # description: |
-#  Deny dependabot with invalid version.
+#   Deny dependabot with invalid version.
 # scope: rule
 deny_incorrect_version contains msg if {
 	f := concat("/", [data.conftest.file.dir, data.conftest.file.name])
