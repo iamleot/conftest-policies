@@ -1,24 +1,24 @@
 # METADATA
 # title: Check that `*-version` in `setup-*` actions is a string
 # description: |
-#  The `*-version` parameters in GitHub Actions workflows `setup-*` should be
-#  a string in order to properly work with versions.
+#   The `*-version` parameters in GitHub Actions workflows `setup-*` should be
+#   a string in order to properly work with versions.
 #
-#  By omitting string in YAML it can fallback to be parsed as a float and
-#  accidentally truncate any possible trailing `0`.
+#   By omitting string in YAML it can fallback to be parsed as a float and
+#   accidentally truncate any possible trailing `0`.
 #
-#  For example, by using `go-version: 1.20` intended to require Go `1.20`
-#  it will be actually parsed as `go-version: 1.2` and Go `1.2` will
-#  be used instead!
+#   For example, by using `go-version: 1.20` intended to require Go `1.20`
+#   it will be actually parsed as `go-version: 1.2` and Go `1.2` will
+#   be used instead!
 # related_resources:
-# - ref: https://github.com/actions/setup-go
-#   description: GitHub - actions/setup-go
-# - ref: https://github.com/actions/setup-java
-#   description: GitHub - actions/setup-java
-# - ref: https://github.com/actions/setup-node
-#   description: GitHub - actions/setup-node
-# - ref: https://github.com/actions/setup-python
-#   description: GitHub - actions/setup-python
+#   - ref: https://github.com/actions/setup-go
+#     description: GitHub - actions/setup-go
+#   - ref: https://github.com/actions/setup-java
+#     description: GitHub - actions/setup-java
+#   - ref: https://github.com/actions/setup-node
+#     description: GitHub - actions/setup-node
+#   - ref: https://github.com/actions/setup-python
+#     description: GitHub - actions/setup-python
 # entrypoint: true
 package github.actions.workflows.setup_version
 
@@ -28,7 +28,7 @@ import data.github.actions.workflows.utils
 
 # METADATA
 # description: |
-#  Deny non-string go-version:.
+#   Deny non-string go-version:.
 # scope: rule
 deny_setup_go_version contains msg if {
 	f := concat("/", [data.conftest.file.dir, data.conftest.file.name])
@@ -42,7 +42,7 @@ deny_setup_go_version contains msg if {
 
 # METADATA
 # description: |
-#  Deny non-string java-version:.
+#   Deny non-string java-version:.
 # scope: rule
 deny_setup_java_version contains msg if {
 	f := concat("/", [data.conftest.file.dir, data.conftest.file.name])
@@ -56,7 +56,7 @@ deny_setup_java_version contains msg if {
 
 # METADATA
 # description: |
-#  Deny non-string node-version:.
+#   Deny non-string node-version:.
 # scope: rule
 deny_setup_node_version contains msg if {
 	f := concat("/", [data.conftest.file.dir, data.conftest.file.name])
@@ -70,7 +70,7 @@ deny_setup_node_version contains msg if {
 
 # METADATA
 # description: |
-#  Deny non-string python-version:.
+#   Deny non-string python-version:.
 # scope: rule
 deny_setup_python_version contains msg if {
 	f := concat("/", [data.conftest.file.dir, data.conftest.file.name])
